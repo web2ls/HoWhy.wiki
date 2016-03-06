@@ -1,0 +1,3 @@
+Work example with API Youtube for insert it on HTML page
+
+http://jsfiddle.net/zohf/Luoyon0x/
