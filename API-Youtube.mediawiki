@@ -1,0 +1,56 @@
+Work example with API Youtube for insert it on HTML page
+
+----------------Html section-----------------
+<!-- you can add this into your document head -->
+<script src="http://www.youtube.com/player_api"></script>
+
+<div id="player"></div>
+
+Demo of it in use here: <a href="http://www.polygon.com/a/call-of-duty-cover" target="new">www.polygon.com/a/call-of-duty-cover</a>
+
+<p>*See JS for notes</p>
+
+-----------------JS section--------------------------
+var player;
+
+function onYouTubePlayerAPIReady() {
+    player = new YT.Player('player', {
+        playerVars: {
+            'autoplay': 1,
+            'controls': 0,
+            'autohide': 1,
+            'wmode': 'opaque',
+            'showinfo': 0,
+            'loop': 1,
+            'mute': 1,
+            //'start': 15,
+            //'end': 110,
+            'playlist': 'NQKC24th90U'
+        },
+        videoId: 'NQKC24th90U',
+        events: {
+            'onReady': onPlayerReady
+        }
+    });
+
+}
+
+function onPlayerReady(event) {
+    event.target.mute();
+    $('#text').fadeIn(400);
+    //why this? Well, if you want to overlay text on top of your video, you
+    //will have to fade it in once your video has loaded in order for this
+    //to work in Safari, or your will get an origin error.
+}
+
+//this pauses the video when it's out of view, just wrap your video in .m-//video
+$(window).scroll(function() {
+   var hT = $('.m-video').height(),
+       wS = $(this).scrollTop();
+   if (wS > hT) {
+      player.pauseVideo();
+   }
+   else {
+      player.playVideo();
+   }
+});
