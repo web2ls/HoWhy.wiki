@@ -1,10 +1,7 @@
 Work example with API Youtube for insert it on HTML page
 
-<!-- you can add this into your document head -->
+
 <script src="http://www.youtube.com/player_api"></script>
 
 <div id="player"></div>
 
-Demo of it in use here: <a href="http://www.polygon.com/a/call-of-duty-cover" target="new">www.polygon.com/a/call-of-duty-cover</a>
-
-<p>*See JS for notes</p>
