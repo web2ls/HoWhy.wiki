@@ -1,4 +1,4 @@
-#Особенности работы с AJAX# 
+#Особенности работы с AJAX
 var xhr;
 if (window.ActiveXObject) { 				Проверка наличия объекта ActiveX
 xhr = new ActiveXObject(“Microsoft.XMLHTTP”);
